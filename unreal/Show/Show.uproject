@@ -1,0 +1,28 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.7",
+ "Category": "",
+ "Description": "Congruence: room and units",
+ "Plugins": [
+  {
+   "Name": "PythonScriptPlugin",
+   "Enabled": true
+  },
+  {
+   "Name": "EditorScriptingUtilities",
+   "Enabled": true
+  },
+  {
+   "Name": "MovieRenderPipeline",
+   "Enabled": true
+  },
+  {
+   "Name": "Interchange",
+   "Enabled": true
+  },
+  {
+   "Name": "DataValidation",
+   "Enabled": false
+  }
+ ]
+}

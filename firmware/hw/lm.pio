@@ -1,0 +1,44 @@
+; Assemble with: pioasm -v 0 lm.pio lm.pio.h
+
+; One word per 250 us tick: bit 0 = DIR, bits 1-10 = steps, bits 11-26 = low time. STEP = side-set pin, DIR = out pin.
+; Clock 37.5 MHz. One step = low + 10 cycles. An empty FIFO stops with STEP low.
+.program step_dir
+.side_set 1
+.wrap_target
+idle:
+    pull block          side 0
+    out pins, 1         side 0
+    out x, 10           side 0
+    jmp !x idle         side 0
+    out isr, 16         side 0
+    jmp x-- step        side 0
+step:
+    mov y, isr          side 1 [7]
+low:
+    jmp y-- low         side 0
+    jmp x-- step        side 0
+.wrap
+
+; Interlock pump: one word per tick = number of cycles - 1. Without a new word the pin goes and stays low, so a hung program opens the loop.
+; Clock 1.28 MHz, 32 clocks per cycle = 40 kHz. 10 cycles = 250 us.
+.program pump
+.side_set 1
+.wrap_target
+    pull block          side 0
+    mov x, osr          side 0 [13]
+again:
+    nop                 side 1 [15]
+    jmp x-- again       side 0 [15]
+.wrap
+
+; WS2812, 800 kHz, clock 8 MHz, 24 bits, left aligned GRB.
+.program ws2812
+.side_set 1
+.wrap_target
+bitloop:
+    out x, 1            side 0 [2]
+    jmp !x is_zero         side 1 [2]
+    jmp bitloop         side 1 [3]
+is_zero:
+    nop                 side 0 [3]
+.wrap

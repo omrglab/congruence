@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1180" viewBox="0 0 680 590"><style>
+.c-gray, g.c-gray > rect {fill:#F1EFE8;stroke:#5F5E5A}
+.c-teal, g.c-teal > rect {fill:#E1F5EE;stroke:#0F6E56}
+.c-coral, g.c-coral > rect {fill:#FAECE7;stroke:#993C1D}
+.c-blue {fill:#E6F1FB;stroke:#185FA5}
+text {font-family: Segoe UI, Arial, sans-serif; stroke:none}
+.t, .ts {font-size:12px; fill:#444441}
+.th {font-size:14px; font-weight:600; fill:#2C2C2A}
+g.c-teal text {fill:#085041} g.c-coral text {fill:#712B13} g.c-gray text {fill:#2C2C2A}
+.leader {stroke:#888780; stroke-width:0.7; stroke-dasharray:3 3; fill:none}
+.arr {stroke:#5F5E5A; stroke-width:1.5; fill:none}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="680" height="590" fill="#ffffff"/>
+<rect class="c-gray" x="124" y="40" width="35" height="180" rx="10" stroke-width="0.5"/>
+<rect class="c-gray" x="321" y="40" width="35" height="180" rx="10" stroke-width="0.5"/>
+<rect class="c-gray" x="124" y="210" width="232" height="70" rx="6" stroke-width="0.5"/>
+<rect class="c-blue" x="170" y="60" width="140" height="140" rx="2" stroke-width="0.5"/>
+<rect class="c-gray" x="150" y="127" width="20" height="6" stroke-width="0.5"/>
+<rect class="c-gray" x="310" y="127" width="23" height="6" stroke-width="0.5"/>
+<rect class="c-gray" x="150" y="116" width="8" height="28" stroke-width="0.5"/>
+<rect class="c-gray" x="322" y="116" width="9" height="28" stroke-width="0.5"/>
+<rect class="c-teal" x="127" y="118" width="6" height="24" stroke-width="0.5"/>
+<rect class="c-coral" x="335" y="166" width="10" height="72" stroke-width="0.5"/>
+<rect class="c-coral" x="333" y="94" width="14" height="72" rx="2" stroke-width="0.5"/>
+<rect class="c-coral" x="333" y="238" width="14" height="14" rx="2" stroke-width="0.5"/>
+<rect class="c-coral" x="230" y="216" width="67" height="59" rx="3" stroke-width="0.5"/>
+<line x1="297" y1="245" x2="333" y2="245" stroke="#5F5E5A" stroke-width="2"/>
+<rect class="c-teal" x="136" y="262" width="86" height="8" rx="2" stroke-width="0.5"/>
+<rect x="60" y="300" width="360" height="220" rx="10" fill="none" stroke="#5F5E5A" stroke-width="0.8"/>
+<rect class="c-gray" x="222" y="280" width="36" height="8" stroke-width="0.5"/>
+<rect class="c-gray" x="233" y="288" width="14" height="156" stroke-width="0.5"/>
+<line x1="240" y1="270" x2="240" y2="444" stroke="#1D9E75" stroke-width="1.5"/>
+<rect class="c-gray" x="222" y="332" width="36" height="10" stroke-width="0.5"/>
+<rect class="c-gray" x="222" y="382" width="36" height="10" stroke-width="0.5"/>
+<rect class="c-coral" x="128" y="401" width="59" height="12" stroke-width="0.5"/>
+<rect class="c-coral" x="187" y="400" width="106" height="14" rx="2" stroke-width="0.5"/>
+<rect class="c-coral" x="114" y="400" width="14" height="14" rx="2" stroke-width="0.5"/>
+<line x1="121" y1="414" x2="121" y2="422" stroke="#5F5E5A" stroke-width="2"/>
+<rect class="c-coral" x="91" y="422" width="59" height="67" rx="3" stroke-width="0.5"/>
+<rect class="c-teal" x="230" y="444" width="20" height="30" rx="3" stroke-width="0.5"/>
+<rect class="c-gray" x="250" y="456" width="14" height="6" stroke-width="0.5"/>
+<rect class="c-teal" x="298" y="396" width="10" height="22" rx="2" stroke-width="0.5"/>
+<line x1="121" y1="489" x2="121" y2="494" stroke="#5F5E5A" stroke-width="2"/>
+<rect class="c-teal" x="96" y="494" width="50" height="6" rx="2" stroke-width="0.5"/>
+<rect class="c-teal" x="170" y="496" width="160" height="8" rx="2" stroke-width="0.5"/>
+<line class="leader" x1="105" y1="130" x2="375" y2="130"/>
+<line class="leader" x1="240" y1="30" x2="240" y2="40"/>
+<line class="leader" x1="240" y1="200" x2="240" y2="216"/>
+<line class="leader" x1="240" y1="504" x2="240" y2="532"/>
+<circle cx="300" cy="72" r="2" fill="#5F5E5A"/><line class="leader" x1="300" y1="72" x2="474" y2="46"/><text class="ts" x="480" y="50">Mirror 100x100x3 first surface</text>
+<circle cx="347" cy="104" r="2" fill="#5F5E5A"/><line class="leader" x1="347" y1="104" x2="474" y2="82"/><text class="ts" x="480" y="86">Tilt pulley 80T aluminium</text>
+<circle cx="331" cy="140" r="2" fill="#5F5E5A"/><line class="leader" x1="331" y1="140" x2="474" y2="118"/><text class="ts" x="480" y="122">608 bearings, wave-spring preload</text>
+<circle cx="130" cy="140" r="2" fill="#5F5E5A"/><line class="leader" x1="130" y1="140" x2="474" y2="154"/><text class="ts" x="480" y="158">Tilt encoder MT6835 (passive arm)</text>
+<circle cx="345" cy="200" r="2" fill="#5F5E5A"/><line class="leader" x1="345" y1="200" x2="474" y2="190"/><text class="ts" x="480" y="194">Tilt belt 2GT 9mm (drive arm)</text>
+<circle cx="297" cy="232" r="2" fill="#5F5E5A"/><line class="leader" x1="297" y1="232" x2="474" y2="226"/><text class="ts" x="480" y="230">Tilt motor NEMA17 48mm, 16T</text>
+<circle cx="222" cy="266" r="2" fill="#5F5E5A"/><line class="leader" x1="222" y1="266" x2="474" y2="262"/><text class="ts" x="480" y="266">Yoke board (RP2040, driver, IMU)</text>
+<circle cx="247" cy="310" r="2" fill="#5F5E5A"/><line class="leader" x1="247" y1="310" x2="474" y2="300"/><text class="ts" x="480" y="304">Hollow pan shaft, wires inside</text>
+<circle cx="258" cy="337" r="2" fill="#5F5E5A"/><line class="leader" x1="258" y1="337" x2="474" y2="336"/><text class="ts" x="480" y="340">Pan bearings, preloaded pair</text>
+<circle cx="285" cy="402" r="2" fill="#5F5E5A"/><line class="leader" x1="285" y1="402" x2="474" y2="368"/><text class="ts" x="480" y="372">Pan pulley 120T aluminium</text>
+<circle cx="308" cy="412" r="2" fill="#5F5E5A"/><line class="leader" x1="308" y1="412" x2="474" y2="400"/><text class="ts" x="480" y="404">Index sensor, once per rev</text>
+<circle cx="150" cy="440" r="2" fill="#5F5E5A"/><line class="leader" x1="150" y1="440" x2="474" y2="428"/><text class="ts" x="480" y="432">Pan motor 48mm, dual shaft</text>
+<circle cx="264" cy="459" r="2" fill="#5F5E5A"/><line class="leader" x1="264" y1="459" x2="474" y2="456"/><text class="ts" x="480" y="460">Capsule slip ring, 6 wire</text>
+<circle cx="146" cy="497" r="2" fill="#5F5E5A"/><line class="leader" x1="146" y1="497" x2="474" y2="484"/><text class="ts" x="480" y="488">Pan encoder on motor rear</text>
+<circle cx="330" cy="500" r="2" fill="#5F5E5A"/><line class="leader" x1="330" y1="500" x2="474" y2="512"/><text class="ts" x="480" y="516">Base board + EVB-Pico2</text>
+<rect class="c-coral" x="60" y="552" width="12" height="12" rx="2" stroke-width="0.5"/><text class="ts" x="78" y="562">Motion parts</text>
+<rect class="c-teal" x="180" y="552" width="12" height="12" rx="2" stroke-width="0.5"/><text class="ts" x="198" y="562">Electronics, sensors</text>
+<rect class="c-gray" x="340" y="552" width="12" height="12" rx="2" stroke-width="0.5"/><text class="ts" x="358" y="562">Structure, shafts</text>
+<text class="ts" x="480" y="562">Dashed = pan and tilt axes</text>
+<text class="th" x="40" y="22">v4 front cross-section (to scale, approx.)</text>
+</svg>

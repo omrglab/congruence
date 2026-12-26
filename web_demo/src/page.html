@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>Congruence</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;overscroll-behavior:none;font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+header,nav{position:fixed;left:0;right:0;display:flex;pointer-events:none}
+header{top:0;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left))}
+h1{margin:0;font-size:17px;font-weight:600}header span{font-size:14px;color:#a6a6ad;line-height:22px}
+nav{bottom:0;justify-content:center;gap:4px;padding:0 12px calc(14px + env(safe-area-inset-bottom))}
+button{pointer-events:auto;min-height:48px;min-width:76px;padding:0 12px;background:none;border:0;border-bottom:2px solid transparent;color:#a6a6ad;font:inherit;font-weight:500;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{color:#fff;border-color:currentColor}button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.finger{transition:opacity .25s;position:fixed;left:0;top:0;width:76px;height:76px;margin:-9px 0 0 -31px;pointer-events:none;opacity:0;will-change:transform;filter:drop-shadow(0 2px 8px #000)}
+.finger circle{transform-origin:26px 8px;animation:tap 1.1s ease-out infinite}.finger g{transform-origin:26px 8px;animation:swell 1.1s ease-in-out infinite}@keyframes swell{0%,100%{transform:scale(1)}45%{transform:scale(1.22)}}@keyframes tap{0%{transform:scale(.3);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}
+header div{display:flex;align-items:center;gap:4px}#sound{min-width:0;min-height:44px;margin:-11px 0;padding:0 12px;font-size:14px;color:#fff;border:0}#sound[hidden]{display:none}
+#no{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px}
+</style></head><body>
+<canvas id="c" aria-label="Sixteen light beams that follow your finger or mouse"></canvas>
+<header><h1>Congruence</h1><div><button id="sound" aria-pressed="false" hidden>Sound off</button><span>Simulated</span></div></header>
+<svg class="finger" id="finger" viewBox="0 0 64 64" overflow="visible" aria-hidden="true"><circle cx="26" cy="8" r="14" fill="none" stroke="#fff" stroke-width="2"/><g><path d="M22 39V12a4 4 0 0 1 8 0v16-3a4 4 0 0 1 8 0v4-2a3.8 3.8 0 0 1 7.6 0v4a3.7 3.7 0 0 1 7.4 0v11c0 10-6 16-15 16h-4c-6 0-9-3-12-7L11.500 41c-2-3.200 1.200-6.600 4.500-4.800z" fill="#fff" stroke="#000" stroke-width="1.500" stroke-linejoin="round"/><path d="M30 28v6M38 29v5M45.600 31v4" fill="none" stroke="#000" stroke-width="1.500" stroke-linecap="round"/></g></svg>
+<nav aria-label="Beam looks"><button data-look="converge">Converge</button><button data-look="twist">Twist</button><button data-look="wave">Wave</button><button data-look="notes">Notes</button></nav>
+<div id="no">This page needs WebGL, which this browser does not offer.</div>
+<script>/*THREE*/</script>
+<script>/*CORE*/</script>
+<script>const UNIT=/*UNIT*/;</script>
+<script>const CHIRPS=/*CHIRPS*/;const LOOP=/*LOOP*/;</script>
+<script>/*SOUND*/</script>
+<script>/*APP*/</script>
+</body></html>

@@ -1,0 +1,954 @@
+{
+ "what": "One still state of the look \"intersection\": all beams through one point. Calculated, not measured on hardware.",
+ "made": "2026-12-24, engineering/firmware/test/export_targeting.py, from touchdesigner/code/aim_math.py",
+ "units": "metres, degrees, millimetres where the name says mm",
+ "axes": "Right-handed, Z up, origin at the centre of the ring on the floor, front = -Y. This is already Blender's system: use the numbers as they are.",
+ "touchdesigner_axes": "TouchDesigner is Y up: x = X, y = Z, z = -Y (Blender X, Y, Z = TouchDesigner x, -z, y).",
+ "numbering": "Head 1 at the front (0, -2.5), then anticlockwise seen from above, 22.5 degrees apart: head 5 at +X, 9 at the back, 13 at -X.",
+ "angles": {
+  "zero": "At pan 0, tilt 0 the mirror stands vertical and faces the head's own -Y; every head's own +Y points out of the ring, so it faces the centre.",
+  "yaw": "How the head itself is turned about Z, already part of the ring layout. Heading = yaw + pan.",
+  "pan": "About Z, positive = anticlockwise from above.",
+  "tilt": "Positive = mirror turns up; 90 = faces straight up.",
+  "normal": "With q = yaw + pan: (cos tilt * sin q, -cos tilt * cos q, sin tilt)",
+  "ray": "incoming - 2 (incoming . normal) normal, starting at position_m",
+  "blender": "Mirror whose face looks along local -Y at rest: rotation_euler XYZ = (-tilt, 0, yaw + pan), converted to radians."
+ },
+ "projector_exit_m": [
+  0.0,
+  0.0,
+  7.218
+ ],
+ "target_m": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 3.2,
+  "origin": "centre of the ring on the floor"
+ },
+ "ring": {
+  "heads": 16,
+  "radius_m": 2.5,
+  "mirror_centre_height_m": 1.235
+ },
+ "beam_on_rule": "As in the show: off below 20 degrees elevation, or where the ray passes within 0.3 m of the projector.",
+ "miss": "Shortest distance between the ray and the target point.",
+ "error": {
+  "definition": "Total per mirror in mirror angle: sqrt(pan_error^2 + tilt_error^2), uniform between 1 and 2 degrees; the split between pan and tilt and the signs are random.",
+  "seed": 20261224,
+  "generator": "numpy default_rng: 16 sizes, then 16 directions",
+  "mirror_facing_error_deg": "The way the mirror actually faces is off by 0.82 to 1.90 degrees: pan moves a tilted mirror less than its own angle.",
+  "beam_error_deg": "The beams leave 1.61 to 3.81 degrees off."
+ },
+ "summary": {
+  "A_exact": {
+   "smallest_mm": 0.0,
+   "average_mm": 0.0,
+   "largest_mm": 0.0
+  },
+  "B_with_error": {
+   "smallest_mm": 89.5492,
+   "average_mm": 127.6586,
+   "largest_mm": 211.0761
+  }
+ },
+ "A_exact": [
+  {
+   "head": 1,
+   "position_m": [
+    0.0,
+    -2.5,
+    1.235
+   ],
+   "yaw_deg": -180.0,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.0,
+    0.605365481,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.0,
+    0.7862092,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 2,
+   "position_m": [
+    0.956709,
+    -2.309699,
+    1.235
+   ],
+   "yaw_deg": -157.5,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.23166334,
+    0.559284777,
+    0.795947633
+   ],
+   "ray_direction": [
+    -0.300869235,
+    0.726362588,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 3,
+   "position_m": [
+    1.767767,
+    -1.767767,
+    1.235
+   ],
+   "yaw_deg": -135.0,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.428058037,
+    0.428058037,
+    0.795947633
+   ],
+   "ray_direction": [
+    -0.555933857,
+    0.555933857,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 4,
+   "position_m": [
+    2.309699,
+    -0.956709,
+    1.235
+   ],
+   "yaw_deg": -112.5,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.559284777,
+    0.23166334,
+    0.795947633
+   ],
+   "ray_direction": [
+    -0.726362588,
+    0.300869235,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 5,
+   "position_m": [
+    2.5,
+    0.0,
+    1.235
+   ],
+   "yaw_deg": -90.0,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.605365481,
+    0.0,
+    0.795947633
+   ],
+   "ray_direction": [
+    -0.7862092,
+    0.0,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 6,
+   "position_m": [
+    2.309699,
+    0.956709,
+    1.235
+   ],
+   "yaw_deg": -67.5,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.559284777,
+    -0.23166334,
+    0.795947633
+   ],
+   "ray_direction": [
+    -0.726362588,
+    -0.300869235,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 7,
+   "position_m": [
+    1.767767,
+    1.767767,
+    1.235
+   ],
+   "yaw_deg": -45.0,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.428058037,
+    -0.428058037,
+    0.795947633
+   ],
+   "ray_direction": [
+    -0.555933857,
+    -0.555933857,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 8,
+   "position_m": [
+    0.956709,
+    2.309699,
+    1.235
+   ],
+   "yaw_deg": -22.5,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.23166334,
+    -0.559284777,
+    0.795947633
+   ],
+   "ray_direction": [
+    -0.300869235,
+    -0.726362588,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 9,
+   "position_m": [
+    0.0,
+    2.5,
+    1.235
+   ],
+   "yaw_deg": 0.0,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.0,
+    -0.605365481,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.0,
+    -0.7862092,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 10,
+   "position_m": [
+    -0.956709,
+    2.309699,
+    1.235
+   ],
+   "yaw_deg": 22.5,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.23166334,
+    -0.559284777,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.300869235,
+    -0.726362588,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 11,
+   "position_m": [
+    -1.767767,
+    1.767767,
+    1.235
+   ],
+   "yaw_deg": 45.0,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.428058037,
+    -0.428058037,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.555933857,
+    -0.555933857,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 12,
+   "position_m": [
+    -2.309699,
+    0.956709,
+    1.235
+   ],
+   "yaw_deg": 67.5,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.559284777,
+    -0.23166334,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.726362588,
+    -0.300869235,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 13,
+   "position_m": [
+    -2.5,
+    0.0,
+    1.235
+   ],
+   "yaw_deg": 90.0,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.605365481,
+    0.0,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.7862092,
+    0.0,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 14,
+   "position_m": [
+    -2.309699,
+    -0.956709,
+    1.235
+   ],
+   "yaw_deg": 112.5,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.559284777,
+    0.23166334,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.726362588,
+    0.300869235,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 15,
+   "position_m": [
+    -1.767767,
+    -1.767767,
+    1.235
+   ],
+   "yaw_deg": 135.0,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.428058037,
+    0.428058037,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.555933857,
+    0.555933857,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  },
+  {
+   "head": 16,
+   "position_m": [
+    -0.956709,
+    -2.309699,
+    1.235
+   ],
+   "yaw_deg": 157.5,
+   "pan_deg": 0.0,
+   "tilt_deg": 52.744854,
+   "pan_error_deg": 0.0,
+   "tilt_error_deg": 0.0,
+   "total_error_deg": 0.0,
+   "beam_on": true,
+   "mirror_normal": [
+    0.23166334,
+    0.559284777,
+    0.795947633
+   ],
+   "ray_direction": [
+    0.300869235,
+    0.726362588,
+    0.617960431
+   ],
+   "ray_elevation_deg": 38.167,
+   "ray_to_projector_m": 3.159,
+   "miss_at_target_mm": 0.0
+  }
+ ],
+ "B_with_error": [
+  {
+   "head": 1,
+   "position_m": [
+    0.0,
+    -2.5,
+    1.235
+   ],
+   "yaw_deg": -180.0,
+   "pan_deg": -1.626286,
+   "tilt_deg": 53.24966,
+   "pan_error_deg": -1.626286,
+   "tilt_error_deg": 0.504807,
+   "total_error_deg": 1.702832,
+   "beam_on": true,
+   "mirror_normal": [
+    0.016980727,
+    0.598088343,
+    0.801250266
+   ],
+   "ray_direction": [
+    0.032939047,
+    0.774619885,
+    0.631568724
+   ],
+   "ray_elevation_deg": 39.166,
+   "ray_to_projector_m": 3.063,
+   "miss_at_target_mm": 119.147
+  },
+  {
+   "head": 2,
+   "position_m": [
+    0.956709,
+    -2.309699,
+    1.235
+   ],
+   "yaw_deg": -157.5,
+   "pan_deg": -1.49403,
+   "tilt_deg": 53.363903,
+   "pan_error_deg": -1.49403,
+   "tilt_error_deg": 0.619049,
+   "total_error_deg": 1.617203,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.213907149,
+    0.557073674,
+    0.802441682
+   ],
+   "ray_direction": [
+    -0.267605799,
+    0.724962376,
+    0.634678415
+   ],
+   "ray_elevation_deg": 39.396,
+   "ray_to_projector_m": 3.04,
+   "miss_at_target_mm": 118.4423
+  },
+  {
+   "head": 3,
+   "position_m": [
+    1.767767,
+    -1.767767,
+    1.235
+   ],
+   "yaw_deg": -135.0,
+   "pan_deg": 0.48122,
+   "tilt_deg": 54.206633,
+   "pan_error_deg": 0.48122,
+   "tilt_error_deg": 1.461779,
+   "total_error_deg": 1.538951,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.417019967,
+    0.410073147,
+    0.811131531
+   ],
+   "ray_direction": [
+    -0.539654123,
+    0.526123027,
+    0.657242716
+   ],
+   "ray_elevation_deg": 41.09,
+   "ray_to_projector_m": 2.866,
+   "miss_at_target_mm": 165.0748
+  },
+  {
+   "head": 4,
+   "position_m": [
+    2.309699,
+    -0.956709,
+    1.235
+   ],
+   "yaw_deg": -112.5,
+   "pan_deg": -0.705301,
+   "tilt_deg": 53.533584,
+   "pan_error_deg": -0.705301,
+   "tilt_error_deg": 0.78873,
+   "total_error_deg": 1.058086,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.546267802,
+    0.234190505,
+    0.804205382
+   ],
+   "ray_direction": [
+    -0.704832804,
+    0.307332542,
+    0.639341401
+   ],
+   "ray_elevation_deg": 39.743,
+   "ray_to_projector_m": 3.003,
+   "miss_at_target_mm": 98.6368
+  },
+  {
+   "head": 5,
+   "position_m": [
+    2.5,
+    0.0,
+    1.235
+   ],
+   "yaw_deg": -90.0,
+   "pan_deg": 0.892887,
+   "tilt_deg": 51.743199,
+   "pan_error_deg": 0.892887,
+   "tilt_error_deg": -1.001654,
+   "total_error_deg": 1.341849,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.619111973,
+    -0.009648906,
+    0.785243443
+   ],
+   "ray_direction": [
+    -0.807150113,
+    -0.018588258,
+    0.590053532
+   ],
+   "ray_elevation_deg": 36.161,
+   "ray_to_projector_m": 3.356,
+   "miss_at_target_mm": 125.6824
+  },
+  {
+   "head": 6,
+   "position_m": [
+    2.309699,
+    0.956709,
+    1.235
+   ],
+   "yaw_deg": -67.5,
+   "pan_deg": 1.01499,
+   "tilt_deg": 54.089032,
+   "pan_error_deg": 1.01499,
+   "tilt_error_deg": 1.344178,
+   "total_error_deg": 1.684345,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.537819666,
+    -0.234017978,
+    0.809929375
+   ],
+   "ray_direction": [
+    -0.690840504,
+    -0.308049021,
+    0.654098768
+   ],
+   "ray_elevation_deg": 40.851,
+   "ray_to_projector_m": 2.892,
+   "miss_at_target_mm": 162.6882
+  },
+  {
+   "head": 7,
+   "position_m": [
+    1.767767,
+    1.767767,
+    1.235
+   ],
+   "yaw_deg": -45.0,
+   "pan_deg": -1.135245,
+   "tilt_deg": 53.383904,
+   "pan_error_deg": -1.135245,
+   "tilt_error_deg": 0.639051,
+   "total_error_deg": 1.302754,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.430027314,
+    -0.413315334,
+    0.802649951
+   ],
+   "ray_direction": [
+    -0.562069345,
+    -0.529631063,
+    0.635270799
+   ],
+   "ray_elevation_deg": 39.44,
+   "ray_to_projector_m": 3.034,
+   "miss_at_target_mm": 101.9955
+  },
+  {
+   "head": 8,
+   "position_m": [
+    0.956709,
+    2.309699,
+    1.235
+   ],
+   "yaw_deg": -22.5,
+   "pan_deg": 0.124036,
+   "tilt_deg": 53.73941,
+   "pan_error_deg": 0.124036,
+   "tilt_error_deg": 0.994556,
+   "total_error_deg": 1.002261,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.225157968,
+    -0.546925288,
+    0.806335301
+   ],
+   "ray_direction": [
+    -0.29017872,
+    -0.707057973,
+    0.644876216
+   ],
+   "ray_elevation_deg": 40.156,
+   "ray_to_projector_m": 2.961,
+   "miss_at_target_mm": 110.6579
+  },
+  {
+   "head": 9,
+   "position_m": [
+    0.0,
+    2.5,
+    1.235
+   ],
+   "yaw_deg": 0.0,
+   "pan_deg": -0.141443,
+   "tilt_deg": 50.843685,
+   "pan_error_deg": -0.141443,
+   "tilt_error_deg": -1.901168,
+   "total_error_deg": 1.906423,
+   "beam_on": true,
+   "mirror_normal": [
+    -0.001558801,
+    -0.631436335,
+    0.775426157
+   ],
+   "ray_direction": [
+    -0.002989546,
+    -0.825453738,
+    0.564461859
+   ],
+   "ray_elevation_deg": 34.365,
+   "ray_to_projector_m": 3.528,
+   "miss_at_target_mm": 211.0761
+  },
+  {
+   "head": 10,
+   "position_m": [
+    -0.956709,
+    2.309699,
+    1.235
+   ],
+   "yaw_deg": 22.5,
+   "pan_deg": 1.441818,
+   "tilt_deg": 52.754528,
+   "pan_error_deg": 1.441818,
+   "tilt_error_deg": 0.009674,
+   "total_error_deg": 1.44185,
+   "beam_on": true,
+   "mirror_normal": [
+    0.245608073,
+    -0.553155801,
+    0.796049832
+   ],
+   "ray_direction": [
+    0.327845462,
+    -0.714464507,
+    0.61810826
+   ],
+   "ray_elevation_deg": 38.178,
+   "ray_to_projector_m": 3.16,
+   "miss_at_target_mm": 93.7433
+  },
+  {
+   "head": 11,
+   "position_m": [
+    -1.767767,
+    1.767767,
+    1.235
+   ],
+   "yaw_deg": 45.0,
+   "pan_deg": -0.188841,
+   "tilt_deg": 51.70207,
+   "pan_error_deg": -0.188841,
+   "tilt_error_deg": -1.042783,
+   "total_error_deg": 1.059744,
+   "beam_on": true,
+   "mirror_normal": [
+    0.436783168,
+    -0.43967188,
+    0.784798765
+   ],
+   "ray_direction": [
+    0.568679842,
+    -0.574243882,
+    0.588937349
+   ],
+   "ray_elevation_deg": 36.082,
+   "ray_to_projector_m": 3.363,
+   "miss_at_target_mm": 116.3833
+  },
+  {
+   "head": 12,
+   "position_m": [
+    -2.309699,
+    0.956709,
+    1.235
+   ],
+   "yaw_deg": 67.5,
+   "pan_deg": -1.38772,
+   "tilt_deg": 53.340392,
+   "pan_error_deg": -1.38772,
+   "tilt_error_deg": 0.595538,
+   "total_error_deg": 1.51011,
+   "beam_on": true,
+   "mirror_normal": [
+    0.545916084,
+    -0.241776739,
+    0.802196757
+   ],
+   "ray_direction": [
+    0.703211411,
+    -0.321651961,
+    0.634061296
+   ],
+   "ray_elevation_deg": 39.35,
+   "ray_to_projector_m": 3.044,
+   "miss_at_target_mm": 111.3735
+  },
+  {
+   "head": 13,
+   "position_m": [
+    -2.5,
+    0.0,
+    1.235
+   ],
+   "yaw_deg": 90.0,
+   "pan_deg": 0.912111,
+   "tilt_deg": 53.35249,
+   "pan_error_deg": 0.912111,
+   "tilt_error_deg": 0.607636,
+   "total_error_deg": 1.095978,
+   "beam_on": true,
+   "mirror_normal": [
+    0.596814741,
+    0.009501703,
+    0.802322804
+   ],
+   "ray_direction": [
+    0.772744492,
+    0.018440785,
+    0.634449279
+   ],
+   "ray_elevation_deg": 39.379,
+   "ray_to_projector_m": 3.04,
+   "miss_at_target_mm": 89.5492
+  },
+  {
+   "head": 14,
+   "position_m": [
+    -2.309699,
+    -0.956709,
+    1.235
+   ],
+   "yaw_deg": 112.5,
+   "pan_deg": -0.286934,
+   "tilt_deg": 50.983831,
+   "pan_error_deg": -0.286934,
+   "tilt_error_deg": -1.761023,
+   "total_error_deg": 1.784246,
+   "beam_on": true,
+   "mirror_normal": [
+    0.582818013,
+    0.237998684,
+    0.776968332
+   ],
+   "ray_direction": [
+    0.762361788,
+    0.309231344,
+    0.568489649
+   ],
+   "ray_elevation_deg": 34.645,
+   "ray_to_projector_m": 3.501,
+   "miss_at_target_mm": 196.2642
+  },
+  {
+   "head": 15,
+   "position_m": [
+    -1.767767,
+    -1.767767,
+    1.235
+   ],
+   "yaw_deg": 135.0,
+   "pan_deg": -1.211308,
+   "tilt_deg": 53.136475,
+   "pan_error_deg": -1.211308,
+   "tilt_error_deg": 0.391621,
+   "total_error_deg": 1.273041,
+   "beam_on": true,
+   "mirror_normal": [
+    0.433073854,
+    0.415138859,
+    0.800066725
+   ],
+   "ray_direction": [
+    0.567068239,
+    0.532293932,
+    0.628567246
+   ],
+   "ray_elevation_deg": 38.944,
+   "ray_to_projector_m": 3.084,
+   "miss_at_target_mm": 89.6667
+  },
+  {
+   "head": 16,
+   "position_m": [
+    -0.956709,
+    -2.309699,
+    1.235
+   ],
+   "yaw_deg": 157.5,
+   "pan_deg": 1.073773,
+   "tilt_deg": 53.760391,
+   "pan_error_deg": 1.073773,
+   "tilt_error_deg": 1.015537,
+   "total_error_deg": 1.477939,
+   "beam_on": true,
+   "mirror_normal": [
+    0.21595372,
+    0.550307314,
+    0.806551828
+   ],
+   "ray_direction": [
+    0.272305162,
+    0.713683952,
+    0.645372075
+   ],
+   "ray_elevation_deg": 40.194,
+   "ray_to_projector_m": 2.958,
+   "miss_at_target_mm": 132.1559
+  }
+ ]
+}

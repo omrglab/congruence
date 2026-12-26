@@ -1,0 +1,56 @@
+group,item,spec,qty/unit
+Motion,Pan motor,"17HS8401B dual shaft, 48 mm, 1.8 A, shafts 22 / 11 (Amazon, $17)",1
+Motion,Tilt motor,"StepperOnline 17HS16-2004S1, 40 mm",1
+Motion,Pulley 120T,"2GT 120T bore 12, 10 mm belt, Al",1
+Motion,Pulley 80T,"2GT 80T bore 6, 10 mm belt, Al",1
+Motion,Pulley 16T,"2GT 16T bore 5, Al",2
+Motion,Belt pan,"generic 2GT closed 264 mm, 10 mm, glass-fibre cords (AliExpress 3256806868608169: $3.33, 10+ -10 %)",1
+Motion,Belt tilt,"generic 2GT closed 264 mm, 10 mm, glass-fibre cords (same SKU as pan)",1
+Motion,Bearing 6201-2RS,generic brand P0 (ZWZ / HRB / LYC / C&U),2
+Motion,Bearing 626-2RS,"6x19x6, generic brand P0 (ZWZ / HRB / LYC / C&U)",2
+Motion,Pan shaft,"hollow hardened 12x6 g6, cut 141.5 (AliExpress custom cut)",1
+Motion,Tilt stub shafts,"6 mm D-shaft (robotics, 0.5 flat), drive + passive (cut lengths)",2
+Motion,Flange coupling,"rigid 12 mm, flange 32, hub 20",1
+Motion,Clamp collar 12 one-piece,safety + lower collar (Ruland MSP-12 class),2
+Motion,Clamp collar 12 two-piece,top collar (Ruland SP-12 class),1
+Motion,Spacer sleeve,Al 12x18x16,1
+Motion,"Shims, wave washers",DIN 988 12x18 x2; DIN 137B M6; 32 mm wave spring,1
+Motion,626 circlip (passive),"DIN 472 19 x 1.0 internal circlip, spring steel",1
+Motion,DIN 440 R M20 washer,22x72x6 steel,1
+Electrical,Slip ring,"generic 22 mm capsule, 6 wire, 2 A (AliExpress, SNM022A pattern)",1
+Electrical,"Base board, bare","laser-mirror-v4-base-R4 (green W5500), 150x60, 2 layer, hand-soldered. JLCPCB quote 2026-12-24: 10 = $12.70, 25 = $25.70, + half the freight",1
+Electrical,Base board parts,"all through-hole: K7805-2000R3, MAX3485 / SN65HVD12 DIP-8, 74HCT125 DIP-14, HFD27/005-S relay, S8050, 3144 hall, diodes, 1.5KE33A, PTC, R/C, XH + XT30UPB headers, sockets",1
+Electrical,"Yoke board, bare","laser-mirror-v4-yoke-R2, 73x40, 2 layer, hand-soldered. JLCPCB quote 2026-12-24: 10 = $5.00, + half the freight",1
+Electrical,Yoke board parts,"all through-hole: K7805-2000R3, MAX3485 / SN65HVD12 DIP-8, 74HCT125 DIP-14, 1N5817, PTC, R/C (C4 = 10 uF 25 V ceramic, max 7 mm tall), XH headers, sockets",1
+Electrical,Panel LED strips,"3535 RGB addressable (WS2812B/SK6812-3535 class) 5 V on 7 mm FPC, non-waterproof, ~60/m (check listing), adhesive back; 2x ~0.33 m per unit + leads to one shared JST-XH 5p",1
+Electrical,Encoder module,"ready-made MT6835 board, 4 corner holes (SZHJW, $6.36 on 2026-12-24; mount drawn from photos, measure on arrival)",2
+Electrical,RP2350 board,generic Pico 2 footprint,2
+Electrical,W5500 module,"GREEN, USR-ES1 type (""W5500 Lite""), 2 rows of 6 pins, 23 x 25 mm. 1 per unit, 16 for the medium version. The blue 55x28 one does not fit",1
+Electrical,TMC2209 StepStick,with heatsink,2
+Electrical,PoE splitter,"PoE Texas GAT-24v25w, 24 V 1 A, isolated (maker's price 2026-12-24, no volume price known)",1
+Electrical,Status LED,"5 mm RGB THT diffused, COMMON CATHODE",1
+Electrical,LED strip (accent ring),"WS2812B 5 V 72/m IP65 (silicone-coated), 10 mm, white PCB; 0.62 m = 45 px, 8 per 5 m reel (72/m is less common than 60 or 74/m: price is the 60/m listing, check stock)",1
+Electrical,Index slot sensor,Vishay TCST2103 (WITH mounting flange; 2x DIN 7984 M3x8 + inserts),1
+Electrical,Encoder magnets,diametric NdFeB 6x2.5,2
+Electrical,Cables + crimps,"JST XH housings + crimps (2, 3, 4, 5, 6 and 7 pin)",1
+Electrical,Laser interlock connectors,"M12 A-coded 4-pin panel receptacles, PG9 front mount, IP67: 1 male (IN) + 1 female (OUT), pre-wired",1
+Enclosure,etherCON panel,"Neutrik NE8FDX-P6-W CAT6A feedthrough, IP65 (mated / cap closed), 4x ISO 14581 M3x10 T10",1
+Enclosure,Vent plug,M12x1.5 ePTFE,1
+Enclosure,Seal cords,"2 mm closed-cell silicone FOAM cord (crossbar cap + 2 arm panels, ~1.2 m) + 3 mm solid silicone cord (lid)",1
+Enclosure,Aluminium tape + vent patch,laser faces,1
+Optics,Mirror,first-surface glass 100x100x3,1
+Optics,Mirror pads,silicone sponge,1
+Hardware,Threadlocker + 2-part epoxy,"medium blue (metal-metal only) + slow epoxy for the magnet cap, share",1
+Hardware,M10 column set,"3x DIN 976 M10x100, 3x DIN 6334, nuts, thin nuts, DIN 9021, DIN 6796, bonded seals",1
+Hardware,Levelling feet,"M8 swivel, 30 mm base + nuts",4
+Hardware,Hardpoints,"4x DIN 6330 M8 tall nut + 4x DIN 7991 M8x10 (feet, platform bolts, omega brackets)",1
+Hardware,Safety eye bolt,DIN 580 M10,1
+Hardware,Small screws,"DIN 7984 / DIN 912 M2-M4 socket caps (no raised heads: counterbored), ISO 10642 bezel, set screws, DIN 125/562/6796/439, M4 nylon washers (see fastener table)",1
+Hardware,Light ring fixings,8x DIN 7984 M3x6 (counterbored) + 8x M3 heat-set inserts,1
+Enclosure,Light ring foam seal,"closed-cell EPDM foam tape 3 x 2 mm, self-adhesive, ~0.75 m",1
+Hardware,Heat-set inserts,"M3 x 48, M4 x 18 (10 of them for the pan stop points), brass",1
+Print,Light ring + arm panel filament,"translucent PETG (Bambu PETG Translucent class) ~42 g ring + 2x 8 g panel windows; black PETG 2x 17 g panels (AMS, + purge)",1
+Hardware,Pan and tilt stops,"in every unit. Printed lug, 2 blocks, 2 arms, size chosen per setup; 8x DIN 7984 M4x12 (10 with pan 30), 4x ISO 10642 M3x8, 2 TPU pads",1
+Print,Filament,"plain ASA (generic, Polymaker/eSun class), 1.35 kg incl. supports + TPU boot",1
+,contingency,6%,
+,TOTAL,,
