@@ -46,14 +46,20 @@
   const Rz = a => new THREE.Matrix4().makeRotationZ(a), Rx = a => new THREE.Matrix4().makeRotationX(a), D = Math.PI / 180;
   const stand = C.heads.map(h => new THREE.Matrix4().makeTranslation(...h.p).multiply(Rz(h.yaw * D)));
   stand.forEach((m, i) => parts.base.setMatrixAt(i, m));
-  // posts under the units, a faint floor grid, coloured light on the floor, the projector
-  const post = new THREE.InstancedMesh(new THREE.CylinderGeometry(.022, .022, .95, 10).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x0c0c0f }), N);
-  C.heads.forEach((h, i) => post.setMatrixAt(i, new THREE.Matrix4().makeTranslation(h.p[0], h.p[1], .475))); scene.add(post);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShaderMaterial({ ...add, uniforms: { gc: { value: C.heads.map(() => new THREE.Vector3()) }, gp: { value: C.heads.map(h => new THREE.Vector2(h.p[0], h.p[1])) } },
+  // the ring platform the units stand on (shape and light: ../../touchdesigner/changes_ready/platform/deck.py), a faint floor grid, the projector
+  const leds = C.heads.map(() => new THREE.Vector3()), pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(bytes(PLATFORM.v)), v => v / 1e4), 3)); pg.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(PLATFORM.i)), 1));
+  const deck = new THREE.Mesh(pg, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { gc: { value: leds }, gp: { value: C.heads.map(h => new THREE.Vector2(h.p[0], h.p[1])) } },
+    vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+    fragmentShader: `precision highp float;varying vec3 vP;uniform vec3 gc[16];uniform vec2 gp[16];
+      #define UNITS 16
+      #define LED(i) gc[i]
+      #define AT(i) gp[i]
+      ${PLATFORM.light}
+      void main(){vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));gl_FragColor=vec4(deckLight(vP,n,normalize(cameraPosition-vP),.95),1.);}` })); deck.frustumCulled = false; scene.add(deck);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShaderMaterial({ ...add,
     vertexShader: 'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `precision highp float;varying vec2 vP;uniform vec3 gc[16];uniform vec2 gp[16];
-      void main(){vec2 g=abs(fract(vP+.5)-.5)/fwidth(vP);float l=1.-min(min(g.x,g.y),1.),f=exp(-dot(vP,vP)*.012);vec3 c=vec3(.050,.052,.060)*l*f;
-      for(int i=0;i<16;i++){vec2 d=vP-gp[i];c+=gc[i]*.10*exp(-dot(d,d)*2.2);}gl_FragColor=vec4(c,1.);}` })); scene.add(floor);
+    fragmentShader: `precision highp float;varying vec2 vP;
+      void main(){vec2 g=abs(fract(vP+.5)-.5)/fwidth(vP);float l=1.-min(min(g.x,g.y),1.),f=exp(-dot(vP,vP)*.012);gl_FragColor=vec4(vec3(.050,.052,.060)*l*f,1.);}` })); scene.add(floor);
   const dot = new THREE.Mesh(new THREE.BoxGeometry(.26, .2, .14), new THREE.MeshBasicMaterial({ color: 0x15151a })); dot.position.set(0, 0, C.LENS + .07); scene.add(dot);
   // a finger that shows what to do, until somebody touches
   const finger = document.getElementById('finger'), tip = new THREE.Vector3(); let touched = false, travel = 0;
@@ -120,7 +126,7 @@
       const [p, t] = motors[i].x, d = C.beam(h, p, t), c = shown[i].map(v => v * (.05 + .95 * glow[i])), full = shown[i]; power[i] = glow[i]; power[N + i] = .10 * glow[i];
       for (let q = 0; q < 3; q++) { to[3 * i + q] = h.p[q] + BEAM * d[q]; col[3 * i + q] = full[q]; col[3 * (N + i) + q] = full[q] * .7 + .1; }
       M.copy(stand[i]).multiply(Rz(p * D)); parts.yoke.setMatrixAt(i, M); M.multiply(Rx(-t * D)); parts.tilt.setMatrixAt(i, M);
-      K.setRGB(c[0], c[1], c[2]); for (const k in parts) parts[k].setColorAt(i, K); floor.material.uniforms.gc.value[i].set(c[0], c[1], c[2]);
+      K.setRGB(c[0], c[1], c[2]); for (const k in parts) parts[k].setColorAt(i, K); leds[i].set(c[0], c[1], c[2]);
     });
     for (const a of [aF, aT, aC, aP]) a.needsUpdate = true; for (const k in parts) { parts[k].instanceMatrix.needsUpdate = true; parts[k].instanceColor.needsUpdate = true; }
     tip.set(...ghost(hand)).project(cam); finger.style.transform = `translate(${(tip.x + 1) / 2 * innerWidth}px,${(1 - tip.y) / 2 * innerHeight}px)`; finger.style.opacity = touched ? 0 : .95 * C.smooth(blend * 1.4 - .4);
