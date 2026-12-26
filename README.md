@@ -37,3 +37,8 @@ A show with an audience needs its own permits, measurements and a qualified oper
 - Some scripts have fixed paths under `C:/Congruence` from the original folder layout. Change them before use.
 - Left out because their licenses don't allow sharing: characters and clothes in the Unreal scene.
 - `web_demo/` contains three.js (MIT license).
+
+## License
+- Code (firmware, scripts, web version, TouchDesigner projects, Unreal source): MIT, see `LICENSE`.
+- Designs, documents, scenes, pictures and sounds (`cad/`, `electronics/`, `motion/`, Blender and Unreal scenes): Creative Commons Attribution 4.0, see `LICENSE-DESIGNS.txt`. Credit: "Congruence by OMRG, omrglab.com".
+- Source scripts inside the design folders are code: MIT.
